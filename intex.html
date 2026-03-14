@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Modas Fantasy</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+
+body{
+font-family:'Segoe UI';
+margin:0;
+background:#f5f6fa;
+}
+
+/* ANUNCIO */
+
+.anuncio{
+background:linear-gradient(90deg,#ff4d6d,#ff758f);
+color:white;
+text-align:center;
+padding:8px;
+font-weight:bold;
+animation:scroll 8s infinite;
+}
+
+@keyframes scroll{
+0%{letter-spacing:1px}
+50%{letter-spacing:3px}
+100%{letter-spacing:1px}
+}
+
+/* HEADER */
+
+header{
+background:#111;
+color:white;
+text-align:center;
+padding:30px;
+font-size:30px;
+}
+
+.redes i{
+margin:0 10px;
+font-size:22px;
+cursor:pointer;
+transition:.3s;
+}
+
+.redes i:hover{
+transform:scale(1.2);
+color:#ff4d6d;
+}
+
+/* PRODUCTOS */
+
+.container{
+width:90%;
+margin:auto;
+padding:30px 0;
+}
+
+h2{
+margin-top:40px;
+border-left:5px solid #ff4d6d;
+padding-left:10px;
+}
+
+.productos{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:25px;
+}
+
+.producto{
+background:white;
+border-radius:12px;
+overflow:hidden;
+box-shadow:0 6px 12px rgba(0,0,0,.2);
+transition:.3s;
+cursor:pointer;
+}
+
+.producto:hover{
+transform:translateY(-10px);
+}
+
+.producto img{
+width:100%;
+height:220px;
+object-fit:cover;
+}
+
+.info{
+padding:10px;
+text-align:center;
+}
+
+.precio{
+color:#27ae60;
+}
+
+/* BOTON CARRITO */
+
+.carrito-btn{
+position:fixed;
+bottom:25px;
+right:25px;
+background:black;
+color:white;
+width:65px;
+height:65px;
+border-radius:50%;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:26px;
+cursor:pointer;
+}
+
+/* PANEL CARRITO */
+
+#carrito{
+position:fixed;
+right:-350px;
+top:0;
+width:320px;
+height:100%;
+background:white;
+box-shadow:-4px 0 10px rgba(0,0,0,.2);
+padding:20px;
+transition:.4s;
+overflow:auto;
+}
+
+#carrito.activo{
+right:0;
+}
+
+.cerrar{
+background:red;
+color:white;
+border:none;
+padding:5px 10px;
+cursor:pointer;
+float:right;
+}
+
+/* MODALES */
+
+.modal{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,.7);
+display:none;
+align-items:center;
+justify-content:center;
+}
+
+.modal-contenido{
+background:white;
+padding:20px;
+border-radius:10px;
+width:420px;
+}
+
+/* GALERIA */
+
+.galeria{
+display:flex;
+overflow:hidden;
+}
+
+.galeria img{
+width:100%;
+transition:0.5s;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="anuncio">
+🔥 Bienvenido a MODAS FANTASY - Lo mejor en ropa deportiva y casual 🔥
+</div>
+
+<header>
+
+MODAS FANTASY
+
+<div class="redes">
+<i class="fab fa-facebook"></i>
+<i class="fab fa-whatsapp"></i>
+</div>
+
+</header>
+
+
+<div class="container">
+
+<h2>Playeras Deportivas</h2>
+
+<div class="productos">
+
+<div class="producto" onclick="verProducto('Playera Deportiva',250)">
+<img src="https://images.unsplash.com/photo-1520975922203-bf6b8b0c8c5b">
+<div class="info">
+<h3>Playera Deportiva Mujer</h3>
+<p class="precio">$250</p>
+</div>
+</div>
+
+<div class="producto" onclick="verProducto('Playera Deportiva Hombre',270)">
+<img src="https://images.unsplash.com/photo-1520974735194-5f6c1c5a1b2f">
+<div class="info">
+<h3>Playera Deportiva Hombre</h3>
+<p class="precio">$270</p>
+</div>
+</div>
+
+</div>
+
+
+<h2>Shorts Deportivos</h2>
+
+<div class="productos">
+
+<div class="producto" onclick="verProducto('Short Deportivo',200)">
+<img src="https://images.unsplash.com/photo-1595341595379-cf1cd0fb7fb1">
+<div class="info">
+<h3>Short Deportivo</h3>
+<p class="precio">$200</p>
+</div>
+</div>
+
+<div class="producto" onclick="verProducto('Short Mujer',180)">
+<img src="https://images.unsplash.com/photo-1593030761757-71fae45fa0e7">
+<div class="info">
+<h3>Short Mujer</h3>
+<p class="precio">$180</p>
+</div>
+</div>
+
+</div>
+
+
+<h2>Ropa Casual</h2>
+
+<div class="productos">
+
+<div class="producto" onclick="verProducto('Playera Casual',240)">
+<img src="https://images.unsplash.com/photo-1503342217505-b0a15ec3261c">
+<div class="info">
+<h3>Playera Casual</h3>
+<p class="precio">$240</p>
+</div>
+</div>
+
+<div class="producto" onclick="verProducto('Outfit Casual Mujer',350)">
+<img src="https://images.unsplash.com/photo-1483985988355-763728e1935b">
+<div class="info">
+<h3>Outfit Casual Mujer</h3>
+<p class="precio">$350</p>
+</div>
+</div>
+
+</div>
+
+</div>
+
+
+<div class="carrito-btn" onclick="toggleCarrito()">
+<i class="fas fa-shopping-cart"></i>
+</div>
+
+
+<div id="carrito">
+
+<button class="cerrar" onclick="toggleCarrito()">X</button>
+
+<h3>Carrito</h3>
+
+<div id="lista"></div>
+
+<p>Total: $<span id="total">0</span></p>
+
+</div>
+
+
+<!-- MODAL PRODUCTO -->
+
+<div class="modal" id="modalProducto">
+
+<div class="modal-contenido">
+
+<h3 id="nombreProducto"></h3>
+
+<div class="galeria">
+<img id="imgProducto" src="">
+</div>
+
+<p>Tallas disponibles: S M L XL</p>
+
+<p>Colores: Negro Blanco Azul</p>
+
+<p>Stock disponible: 15</p>
+
+<button onclick="agregar()">Agregar al carrito</button>
+
+<button onclick="cerrarProducto()">Cerrar</button>
+
+</div>
+
+</div>
+
+
+<!-- MODAL TARJETA -->
+
+<div class="modal" id="modalPago">
+
+<div class="modal-contenido">
+
+<h3>Pagar con tarjeta</h3>
+
+<input placeholder="Número de tarjeta"><br><br>
+<input placeholder="Nombre"><br><br>
+<input placeholder="Fecha vencimiento"><br><br>
+<input placeholder="CVV"><br><br>
+
+<button>Confirmar pago</button>
+
+<button onclick="cerrarPago()">Cancelar</button>
+
+</div>
+
+</div>
+
+
+<div style="text-align:center;font-size:30px;margin:40px">
+
+<i class="fab fa-cc-visa" onclick="abrirPago()"></i>
+<i class="fab fa-cc-mastercard" onclick="abrirPago()"></i>
+<i class="fab fa-cc-amex" onclick="abrirPago()"></i>
+
+</div>
+
+
+<script>
+
+let total=0
+let productoActual=""
+let precioActual=0
+
+function toggleCarrito(){
+document.getElementById("carrito").classList.toggle("activo")
+}
+
+function verProducto(nombre,precio){
+
+productoActual=nombre
+precioActual=precio
+
+document.getElementById("nombreProducto").innerText=nombre
+document.getElementById("imgProducto").src="https://source.unsplash.com/400x300/?clothes"
+
+document.getElementById("modalProducto").style.display="flex"
+
+}
+
+function cerrarProducto(){
+document.getElementById("modalProducto").style.display="none"
+}
+
+function agregar(){
+
+let lista=document.getElementById("lista")
+
+let item=document.createElement("div")
+
+item.innerText=productoActual+" $"+precioActual
+
+lista.appendChild(item)
+
+total+=precioActual
+
+document.getElementById("total").innerText=total
+
+cerrarProducto()
+
+}
+
+function abrirPago(){
+document.getElementById("modalPago").style.display="flex"
+}
+
+function cerrarPago(){
+document.getElementById("modalPago").style.display="none"
+}
+
+</script>
+
+</body>
+</html>
+<script>
+
+let carrito = JSON.parse(localStorage.getItem("carrito")) || [];
+
+function toggleCarrito(){
+document.getElementById("carrito").classList.toggle("activo")
+}
+
+function agregar(){
+
+let producto = carrito.find(p => p.nombre === productoActual);
+
+if(producto){
+producto.cantidad++;
+}else{
+
+carrito.push({
+nombre: productoActual,
+precio: precioActual,
+cantidad:1
+});
+
+}
+
+guardarCarrito();
+actualizarCarrito();
+cerrarProducto();
+
+}
+
+function actualizarCarrito(){
+
+let lista = document.getElementById("lista");
+
+lista.innerHTML="";
+
+let total = 0;
+let contador = 0;
+
+carrito.forEach((producto,index)=>{
+
+let item = document.createElement("div");
+
+item.className="item";
+
+item.innerHTML = `
+<strong>${producto.nombre}</strong>
+<br>
+$${producto.precio} x ${producto.cantidad}
+<br>
+<button onclick="restar(${index})">➖</button>
+<button onclick="sumar(${index})">➕</button>
+<button onclick="eliminar(${index})">❌</button>
+`;
+
+lista.appendChild(item);
+
+total += producto.precio * producto.cantidad;
+
+contador += producto.cantidad;
+
+});
+
+document.getElementById("total").innerText = total;
+document.getElementById("contador").innerText = contador;
+
+}
+
+function sumar(index){
+
+carrito[index].cantidad++;
+
+guardarCarrito();
+actualizarCarrito();
+
+}
+
+function restar(index){
+
+if(carrito[index].cantidad > 1){
+
+carrito[index].cantidad--;
+
+}else{
+
+carrito.splice(index,1);
+
+}
+
+guardarCarrito();
+actualizarCarrito();
+
+}
+
+function eliminar(index){
+
+carrito.splice(index,1);
+
+guardarCarrito();
+actualizarCarrito();
+
+}
+
+function guardarCarrito(){
+
+localStorage.setItem("carrito", JSON.stringify(carrito));
+
+}
+
+function comprarWhatsApp(){
+
+let mensaje = "Pedido Modas Fantasy:%0A";
+
+carrito.forEach(p=>{
+
+mensaje += `${p.nombre} x${p.cantidad} - $${p.precio * p.cantidad}%0A`;
+
+});
+
+mensaje += "%0ATotal: $" + document.getElementById("total").innerText;
+
+window.open("https://wa.me/521XXXXXXXXXX?text="+mensaje);
+
+}
+
+function generarTicket(){
+
+let ticket = "---- MODAS FANTASY ----\n\n";
+
+carrito.forEach(p=>{
+
+ticket += `${p.nombre} x${p.cantidad} - $${p.precio * p.cantidad}\n`;
+
+});
+
+ticket += "\nTOTAL: $" + document.getElementById("total").innerText;
+
+alert(ticket);
+
+}
+
+actualizarCarrito();
+
+</script>
